@@ -12,8 +12,7 @@
  <body>
   <main>
    <header>
-    <a class="brand" href="./">
-    </a>
+    <a class="brand" href="./">Biblioteca Central</a>
     <button aria-label="Alternar tema" id="theme">
      ◐
     </button>
@@ -41,7 +40,7 @@
     <h2 id="heading">
      Todos os links
     </h2>
-    <span id="count">
+    <span id="count" role="status">
     </span>
    </div>
    <section class="cards" id="cards">
@@ -59,7 +58,8 @@
     </div>
    </footer>
   </main>
-  <dialog id="dialog">
+  <div id="notice" role="status"></div>
+  <dialog id="dialog" aria-labelledby="formTitle">
    <form id="form">
     <h2 id="formTitle">
      Adicionar link

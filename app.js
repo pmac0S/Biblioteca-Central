@@ -1,8 +1,243 @@
 // Dados iniciais e armazenamento local.
-const initial = [['Claude Academy', 'Anthropic', 'https://academy.claude.com/', 'Inteligência artificial', '✳', '#f4dfd4', '#a64f2c'], ['OpenAI Academy', 'OpenAI', 'https://openai.com/pt-BR/academy/', 'Inteligência artificial', 'AI', '#e0eee8', '#17634e'], ['Google Career Certificates', 'Google', 'https://grow.google/intl/pt/google-career-certificates/', 'Formação profissional', 'G', '#e8efff', '#4285f4'], ['IBM SkillsBuild', 'IBM', 'https://skillsbuild.org/pt-br', 'Tecnologia', 'IBM', '#e1ebff', '#1456bc'], ['IBM Professional Certifications', 'IBM', 'https://www.ibm.com/training/credentials/certifications', 'Certificações', 'IBM', '#e1ebff', '#1456bc'], ['Harvard Free Courses', 'Harvard University', 'https://pll.harvard.edu/catalog/free', 'Multidisciplinar', 'H', '#f5e0e5', '#a51c30'], ['Harvard Online', 'Harvard University', 'https://harvardonline.harvard.edu/', 'Multidisciplinar', 'H', '#f5e0e5', '#a51c30'],
-    ['Cisco Networking Academy', 'Cisco', 'https://www.netacad.com/', 'Redes e programação', 'Cisco', '#e1f4fa', '#087ca7'],
-    ['AWS Training and Certification', 'Amazon Web Services', 'https://aws.amazon.com/pt/training/', 'Computação em nuvem', 'AWS', '#fff0dc', '#b65b00']
-].map(([name, org, url, category, mark, bg, fg], i) => ({ id: 'seed' + i, name, org, url, category, mark, bg, fg, type: 'Plataforma', status: 'A iniciar', favorite: false }));
+const initial = [
+  {
+    "id": "seed0",
+    "name": "Claude Academy",
+    "org": "Anthropic",
+    "url": "https://academy.claude.com/",
+    "category": "Inteligência artificial",
+    "mark": "✳",
+    "bg": "#f4dfd4",
+    "fg": "#a64f2c",
+    "type": "Plataforma",
+    "status": "A iniciar",
+    "favorite": false
+  },
+  {
+    "id": "seed1",
+    "name": "OpenAI Academy",
+    "org": "OpenAI",
+    "url": "https://openai.com/pt-BR/academy/",
+    "category": "Inteligência artificial",
+    "mark": "AI",
+    "bg": "#e0eee8",
+    "fg": "#17634e",
+    "type": "Plataforma",
+    "status": "A iniciar",
+    "favorite": false
+  },
+  {
+    "id": "seed2",
+    "name": "Google Career Certificates",
+    "org": "Google",
+    "url": "https://grow.google/intl/pt/google-career-certificates/",
+    "category": "Formação profissional",
+    "mark": "G",
+    "bg": "#e8efff",
+    "fg": "#4285f4",
+    "type": "Plataforma",
+    "status": "A iniciar",
+    "favorite": false
+  },
+  {
+    "id": "seed3",
+    "name": "IBM SkillsBuild",
+    "org": "IBM",
+    "url": "https://skillsbuild.org/pt-br",
+    "category": "Tecnologia",
+    "mark": "IBM",
+    "bg": "#e1ebff",
+    "fg": "#1456bc",
+    "type": "Plataforma",
+    "status": "A iniciar",
+    "favorite": false
+  },
+  {
+    "id": "seed4",
+    "name": "IBM Professional Certifications",
+    "org": "IBM",
+    "url": "https://www.ibm.com/training/credentials/certifications",
+    "category": "Certificações",
+    "mark": "IBM",
+    "bg": "#e1ebff",
+    "fg": "#1456bc",
+    "type": "Plataforma",
+    "status": "A iniciar",
+    "favorite": false
+  },
+  {
+    "id": "seed5",
+    "name": "Harvard Free Courses",
+    "org": "Harvard University",
+    "url": "https://pll.harvard.edu/catalog/free",
+    "category": "Multidisciplinar",
+    "mark": "H",
+    "bg": "#f5e0e5",
+    "fg": "#a51c30",
+    "type": "Plataforma",
+    "status": "A iniciar",
+    "favorite": false
+  },
+  {
+    "id": "seed6",
+    "name": "Harvard Online",
+    "org": "Harvard University",
+    "url": "https://harvardonline.harvard.edu/",
+    "category": "Multidisciplinar",
+    "mark": "H",
+    "bg": "#f5e0e5",
+    "fg": "#a51c30",
+    "type": "Plataforma",
+    "status": "A iniciar",
+    "favorite": false
+  },
+  {
+    "id": "seed7",
+    "name": "Cisco Networking Academy",
+    "org": "Cisco",
+    "url": "https://www.netacad.com/",
+    "category": "Redes e programação",
+    "mark": "Cisco",
+    "bg": "#e1f4fa",
+    "fg": "#087ca7",
+    "type": "Plataforma",
+    "status": "A iniciar",
+    "favorite": true
+  },
+  {
+    "id": "seed8",
+    "name": "AWS Training and Certification",
+    "org": "Amazon Web Services",
+    "url": "https://aws.amazon.com/pt/training/",
+    "category": "Computação em nuvem",
+    "mark": "AWS",
+    "bg": "#fff0dc",
+    "fg": "#b65b00",
+    "type": "Plataforma",
+    "status": "A iniciar",
+    "favorite": false
+  },
+  {
+    "name": "Learn Microsoft",
+    "org": "Microsoft",
+    "url": "https://learn.microsoft.com/pt-br/credentials/",
+    "category": "Tecnologia",
+    "type": "Plataforma",
+    "status": "A iniciar",
+    "id": "6fe385ed-91ce-4a0e-bd06-cadf1af4c74d",
+    "favorite": false
+  },
+  {
+    "name": "FGV",
+    "org": "Fundação Getúlio Vargas",
+    "url": "https://cursosgratuitos.fgv.br",
+    "category": "Abrangente",
+    "type": "Plataforma",
+    "status": "A iniciar",
+    "id": "8ba036f0-09bc-48f5-a88e-cb35f9064111",
+    "favorite": false
+  },
+  {
+    "name": "TryHackMe",
+    "org": "TryHackMe",
+    "url": "https://tryhackme.com",
+    "category": "cibersegurança",
+    "type": "Plataforma",
+    "status": "A iniciar",
+    "id": "0f4a1934-97ef-4e09-b083-f7ec44d71c56",
+    "favorite": false
+  },
+  {
+    "name": "Santander Open Academy",
+    "org": "Santander",
+    "url": "https://www.santanderopenacademy.com/pt_br/index.html",
+    "category": "Abrangente",
+    "type": "Plataforma",
+    "status": "A iniciar",
+    "id": "dabcfe6a-d5b1-497f-aac6-ccbf89567ec1",
+    "favorite": false
+  },
+  {
+    "name": "Hackers do Bem",
+    "org": "Ministério da Ciência",
+    "url": "https://hackersdobem.org.br",
+    "category": "Cibersegurança",
+    "type": "Plataforma",
+    "status": "A iniciar",
+    "id": "993c019f-a9c8-4084-bc56-74ba23786054",
+    "favorite": false
+  },
+  {
+    "name": "Universidade Hacker ",
+    "org": "Rafael Souza",
+    "url": "https://www.hackingnaweb.com/assinatura/",
+    "category": "Cibersegurança",
+    "type": "Plataforma",
+    "status": "A iniciar",
+    "id": "c0306f7d-c709-44da-97e1-d2ef9092a23e",
+    "favorite": false
+  },
+  {
+    "name": "HackingClub",
+    "org": "HackingClub",
+    "url": "https://hackingclub.com",
+    "category": "Cibersegurança",
+    "type": "Plataforma",
+    "status": "A iniciar",
+    "id": "5c4f643b-322c-4ba3-baed-43fd4fa74616",
+    "favorite": false
+  },
+  {
+    "name": "Solyd",
+    "org": "Solyd",
+    "url": "https://solyd.com.br/?utm_source=google&utm_medium=cpc&utm_campaign=brand&utm_term=solyd&gad_source=1&gad_campaignid=23768285441&gbraid=0AAAAAomEf-wJJ0Qk_Yi9BCgSPQ8K9PBKK&gclid=CjwKCAiA8t7YBhB2EiwAzCSaBP7K4FkQLx-UH5QCSiYbaDtpDL-PZm5L2Re9bpxZXpwZedvkJRdGCxoCIKIQAvD_BwE",
+    "category": "Cibersegurança",
+    "type": "Plataforma",
+    "status": "A iniciar",
+    "id": "9e15d73c-b9f2-4de4-812d-a53e83129036",
+    "favorite": false
+  },
+  {
+    "name": "Harvard CS50",
+    "org": "Harvard",
+    "url": "https://pll.harvard.edu/course/cs50-introduction-computer-science",
+    "category": "Tecnologia",
+    "type": "Plataforma",
+    "status": "A iniciar",
+    "id": "71fd445a-7876-4c3d-a019-641b13812453",
+    "favorite": false
+  },
+  {
+    "name": "The Open Edu",
+    "org": "The open University",
+    "url": "https://www.open.edu/openlearn/",
+    "category": "Tecnologia",
+    "type": "Plataforma",
+    "status": "A iniciar",
+    "id": "0c772b09-5879-431a-b568-12af171d3134",
+    "favorite": false
+  },
+  {
+    "name": "NPTEL",
+    "org": "NPTEL",
+    "url": "https://nptel.ac.in/semester",
+    "category": "Engenharia",
+    "type": "Plataforma",
+    "status": "A iniciar",
+    "id": "1eab2712-2ccc-4a6b-9f6f-27cadf2e8a06",
+    "favorite": false
+  },
+  {
+    "name": "Escola Virtual GOV",
+    "org": "Governo Federal",
+    "url": "https://www.escolavirtual.gov.br",
+    "category": "Abrangente",
+    "type": "Plataforma",
+    "status": "A iniciar",
+    "id": "97bd0866-3ebd-4143-be77-425f83000b36",
+    "favorite": false
+  }
+];
 
 const $ = s => document.querySelector(s), key = 'learning-vault-v1';
 
@@ -19,23 +254,29 @@ catch {
 
 }
 
-// Atualização V4: adiciona as novas plataformas uma única vez.
+// Atualização V5: adiciona as novas plataformas uma única vez.
 try {
-    if (!localStorage.getItem('learning-vault-v4-migrated')) {
+    if (!localStorage.getItem('learning-vault-v5-migrated')) {
         items = [...items];
-        for (const entry of initial.slice(7)) {
+        for (const entry of initial) {
             if (!items.some(item => item.id === entry.id || item.url.replace(/\/$/, '') === entry.url.replace(/\/$/, ''))) {
                 items.push(entry);
             }
         }
         localStorage.setItem(key, JSON.stringify(items));
-        localStorage.setItem('learning-vault-v4-migrated', 'true');
+        localStorage.setItem('learning-vault-v5-migrated', 'true');
     }
 } catch {
     // O site continua utilizável quando o armazenamento está indisponível.
 }
 
 let filter = 'Todos', editing = null;
+let noticeTimer;
+function notify(message) {
+    clearTimeout(noticeTimer);
+    $('#notice').textContent = message;
+    noticeTimer = setTimeout(() => $('#notice').textContent = '', 3200);
+}
 
 const filters = ['Todos', 'Plataformas', 'Cursos', 'Em andamento', 'Concluídos', 'Favoritos'];
 
@@ -118,6 +359,7 @@ function render() {
         b.onclick = () => {
             filter = f;
             render();
+            [...$('#filters').children].find(b => b.textContent === f)?.focus({preventScroll:true});
 
         };
         return b;
@@ -138,13 +380,21 @@ function render() {
 
         let fav = el('button', x.favorite ? '★' : '☆', x.favorite ? 'fav' : '');
 
-        fav.setAttribute('aria-label', 'Alternar favorito');
+        fav.setAttribute('aria-label', (x.favorite ? 'Remover dos favoritos: ' : 'Adicionar aos favoritos: ') + x.name);
 
         fav.setAttribute('aria-pressed', !!x.favorite);
 
         fav.onclick = () => {
             x.favorite = !x.favorite;
-            save();
+            if (filter === 'Favoritos') { save(); $('#filters .active')?.focus({preventScroll:true}); }
+            else {
+                try { localStorage.setItem(key, JSON.stringify(items)); } catch { alert('Não foi possível salvar no navegador. Exporte um backup.'); }
+                fav.textContent = x.favorite ? '★' : '☆';
+                fav.classList.toggle('fav', x.favorite);
+                fav.setAttribute('aria-pressed', x.favorite);
+                fav.setAttribute('aria-label', (x.favorite ? 'Remover dos favoritos: ' : 'Adicionar aos favoritos: ') + x.name);
+            }
+            notify(x.favorite ? 'Adicionado aos favoritos' : 'Removido dos favoritos');
 
         };
 
@@ -220,6 +470,7 @@ $('#form').onsubmit = e => {
     else
         items.push({ ...data, id: crypto.randomUUID?.() || String(Date.now()), favorite: false });
     $('#dialog').close();
+    notify(editing ? 'Link atualizado' : 'Link adicionado');
     filter = 'Todos';
     $('#search').value = '';
     save();
@@ -230,6 +481,7 @@ $('#form').onsubmit = e => {
 function theme(d) {
     document.body.classList.toggle('dark', d);
     $('#theme').textContent = d ? '☀' : '☾';
+    $('#theme').setAttribute('aria-label', d ? 'Ativar tema claro' : 'Ativar tema escuro');
     try {
 
         localStorage.setItem('vault-theme', d ? 'dark' : 'light');
@@ -251,6 +503,7 @@ $('#export').onclick = () => {
     a.href = URL.createObjectURL(new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' }));
     a.download = 'learning-vault-backup.json';
     a.click();
+    notify('Backup preparado para download');
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 
 };
@@ -260,6 +513,7 @@ $('#import').onclick = () => $('#file').click();
 $('#file').onchange = async (e) => {
     try {
 
+        if (!e.target.files.length) return;
         let arr = JSON.parse(await e.target.files[0].text());
 
         if (!Array.isArray(arr) || !arr.every(x => x && ['name', 'org', 'url', 'category', 'type', 'status'].every(k => typeof x[k] === 'string') && validURL(x.url) && ['Curso', 'Plataforma'].includes(x.type) && ['A iniciar', 'Em andamento', 'Concluído'].includes(x.status)))
@@ -270,6 +524,7 @@ $('#file').onchange = async (e) => {
             items = arr.map((x, i) => ({ ...x, id: 'import' + i }));
 
             save();
+            notify('Backup importado');
 
         }
 

@@ -306,3 +306,33 @@ label {
     height: 36px;
     object-fit: contain;
 }
+
+/* Apple Design: feedback imediato, hierarquia e movimento discreto. */
+:root { --ease: cubic-bezier(.2,.75,.25,1); }
+body { line-height: 1.5; transition: background-color 180ms ease, color 180ms ease; }
+header { min-height: 76px; }
+.brand { letter-spacing: -.025em; }
+.hero h1 { line-height: 1.06; font-optical-sizing: auto; }
+.hero small { font-size: .75rem; letter-spacing: .12em; }
+.card h3 { line-height: 1.25; overflow-wrap: anywhere; }
+.meta { line-height: 1.5; overflow-wrap: anywhere; }
+button, .bottom a { touch-action: manipulation; transition: transform 150ms var(--ease), background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
+button:active, .bottom a:active { transform: scale(.97); transition-duration: 70ms; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.top button, .bottom button, .bottom a, #theme { min-height: 44px; min-width: 44px; }
+.bottom a { display: inline-flex; align-items: center; }
+.card { transition: box-shadow 180ms var(--ease), border-color 180ms ease; }
+.card:hover { transform: none; box-shadow: none; }
+@media (hover:hover) and (pointer:fine) { .card:hover { box-shadow: 0 8px 24px #0000000b; border-color: var(--muted); } }
+.top button.fav { background: #d69b2015; border-color: #d69b2060; }
+body:not(.dark) .fav { color: #946500; }
+dialog { max-height: 90vh; overflow: auto; box-shadow: 0 24px 80px #0003; }
+dialog[open] { animation: materialize 180ms var(--ease) both; }
+dialog::backdrop { animation: scrim 180ms ease both; }
+@keyframes materialize { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
+@keyframes scrim { from { opacity: 0; } to { opacity: 1; } }
+#notice { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 12px 18px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 28px #0002; z-index: 5; }
+#notice:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { *, *::backdrop { animation: none !important; transition: none !important; } button:active, .bottom a:active { transform: none; } }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { dialog::backdrop { backdrop-filter: none; background: #000b; } }
+@media (prefers-contrast: more) { :root, body.dark { --line: var(--muted); } }
