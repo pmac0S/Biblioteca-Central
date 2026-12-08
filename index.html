@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Learning Vault
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+  <script defer="" src="app.js">
+  </script>
+ </head>
+ <body>
+  <main>
+   <header>
+    <a class="brand" href="./">
+     ▤ Learning Vault
+    </a>
+    <button aria-label="Alternar tema" id="theme">
+     ◐
+    </button>
+   </header>
+   <section class="hero">
+    <small>
+     BIBLIOTECA PESSOAL
+    </small>
+    <h1>
+     Aprender, sempre.
+    </h1>
+    <p>
+     Suas plataformas e cursos em um só lugar.
+    </p>
+   </section>
+   <div class="toolbar">
+    <input aria-label="Buscar" id="search" placeholder="Buscar por nome ou instituição…" type="search"/>
+    <button class="primary" id="add">
+     ＋ Adicionar link
+    </button>
+   </div>
+   <nav aria-label="Filtros" id="filters">
+   </nav>
+   <div class="heading">
+    <h2 id="heading">
+     Todos os links
+    </h2>
+    <span id="count">
+    </span>
+   </div>
+   <section class="cards" id="cards">
+   </section>
+   <footer>
+    Learning Vault · Biblioteca pessoal de estudos
+    <div>
+     <button id="export">
+      Exportar backup
+     </button>
+     <button id="import">
+      Importar backup
+     </button>
+     <input accept=".json,application/json" hidden="" id="file" type="file"/>
+    </div>
+   </footer>
+  </main>
+  <dialog id="dialog">
+   <form id="form">
+    <h2 id="formTitle">
+     Adicionar link
+    </h2>
+    <label>
+     Nome
+     <input maxlength="120" name="name" required=""/>
+    </label>
+    <label>
+     Instituição
+     <input maxlength="100" name="org" required=""/>
+    </label>
+    <label>
+     Link
+     <input name="url" placeholder="https://" required="" type="url"/>
+    </label>
+    <label>
+     Categoria
+     <input name="category" placeholder="Inteligência artificial" required=""/>
+    </label>
+    <label>
+     Tipo
+     <select name="type">
+      <option>
+       Plataforma
+      </option>
+      <option>
+       Curso
+      </option>
+     </select>
+    </label>
+    <label>
+     Status
+     <select name="status">
+      <option>
+       A iniciar
+      </option>
+      <option>
+       Em andamento
+      </option>
+      <option>
+       Concluído
+      </option>
+     </select>
+    </label>
+    <div class="actions">
+     <button id="cancel" type="button">
+      Cancelar
+     </button>
+     <button class="primary" type="submit">
+      Salvar
+     </button>
+    </div>
+   </form>
+  </dialog>
+ </body>
+</html>
